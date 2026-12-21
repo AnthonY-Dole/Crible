@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+IMAGE=crible:latest
+self=$0
+case "$self" in
+  */*) ;;
+  *) self=$(command -v -- "$self" || true) ;;
+esac
+REPO_DIR=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$self")")" && pwd)
+
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "Building $IMAGE..." >&2
+  docker build -t "$IMAGE" "$REPO_DIR" >&2
+fi
+
+exec docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --read-only \
+  --tmpfs /tmp \
+  --cap-drop ALL \
+  --security-opt no-new-privileges:true \
+  --network none \
+  --pids-limit 256 \
+  --memory 1g \
+  --cpus 2 \
+  --env HOME=/tmp \
+  --volume "$PWD:/work" \
+  --workdir /work \
+  "$IMAGE" "$@"

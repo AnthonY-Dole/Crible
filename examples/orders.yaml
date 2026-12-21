@@ -1,0 +1,6 @@
+name: orders
+columns:
+  id: [integer, not_null, unique]
+  email: [string, not_null, {regex: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"}]
+  amount: [number, {min: 0}]
+  status: [string, {in: [paid, pending, refunded]}]

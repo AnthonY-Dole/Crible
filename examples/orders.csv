@@ -1,0 +1,6 @@
+id,email,amount,status
+1,alice@example.com,12.50,paid
+2,bob@example.com,0,pending
+3,not-an-email,-5,unknown
+2,carol@example.com,10,paid
+5,,1.2.3,refunded
