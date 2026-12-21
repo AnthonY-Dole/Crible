@@ -1,5 +1,7 @@
 # Crible
 
+[![CI](https://github.com/AnthonY-Dole/Crible/actions/workflows/ci.yml/badge.svg)](https://github.com/AnthonY-Dole/Crible/actions/workflows/ci.yml)
+
 **Strict, fast CSV validation against a YAML contract — powered by DuckDB.**
 
 Crible reads one or more CSV files, validates every row against a contract supplied at runtime, and publishes three artifacts in a single atomic operation:
@@ -198,7 +200,9 @@ uv run pytest
 uv run python scripts/bench.py --small-files 100 --large-files 2 --rows-per-large 1000
 ```
 
-The suite currently has 176 tests covering contract validation, every rule and type, strict CSV corruption, multi-file blocking, gates, exit codes, JSON-only output, atomic publishing, overwrite safety, DuckDB option forwarding, Parquet output, and smoke tests for all commands.
+The suite currently has 179 tests covering contract validation, every rule and type, strict CSV corruption, multi-file blocking, gates, exit codes, JSON-only output, atomic publishing, overwrite safety, DuckDB option forwarding, Parquet output, and smoke tests for all commands.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to open a pull request.
 
 ## Known limitations
 
